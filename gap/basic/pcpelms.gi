@@ -442,6 +442,7 @@ function( g, d )
             return PcpElementByGenExpListNC( Collector(g),
                        [ Depth(g), d * LeadingExponent(g) ] );
         elif GetPowerNC( Collector(g), Depth(g) ) = [] then
+            # g_i^r = 1, so just return g_i^k with 0 <= k < r
             return PcpElementByGenExpListNC( Collector(g),
                        [ Depth(g), (d * LeadingExponent(g)) mod r ] );
         fi;
