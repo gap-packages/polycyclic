@@ -211,6 +211,10 @@ gap> SetConjugate(FTL, 5, 3, [5, 1]);;
 gap> SetConjugate(FTL, 5, 4, [5, 1]);;
 gap> UpdatePolycyclicCollector(FTL);;
 gap> S := PcpGroupByCollector(FTL);;
+gap> S.2^2 = S.5;
+true
+gap> S.1^5 = S.1*S.4;
+true
 gap> u := S.1^-1;;
 gap> v := S.2 * S.1^-2 * S.3 * S.2^2;;
 gap> Index(S, Subgroup(S, [u, v]));

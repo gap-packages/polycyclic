@@ -29,6 +29,15 @@ Pcp-group with orders [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
 gap> IsConfluent(Collector(G));
 true
 gap> hom:=GroupHomomorphismByImages( G, Group(G!.mats), Igs(G), G!.mats);;
+gap> GenExpList((G.2^3)^(-10^4));
+[ 2, -30000 ]
+
+#
+gap> G:=DihedralPcpGroup(16);;
+gap> GenExpList((G.2^3)^(2^100+3));
+[ 2, 1 ]
+gap> GenExpList((G.2^8)^3);
+[  ]
 
 #
 gap> G:=BlowUpPcpPGroup(PcGroupCode(0,2));;
