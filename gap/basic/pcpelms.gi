@@ -154,7 +154,7 @@ end );
 ## Assumes g is non-trivial
 ##
 BindGlobal( "FactorOrderNT", function( g )
-    local ords, d;
+    local ords;
     ords := g!.collector![PC_EXPONENTS];
     if IsBound( ords[g!.word[1]] ) then return ords[g!.word[1]]; fi;
     return 0;
