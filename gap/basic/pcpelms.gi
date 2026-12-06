@@ -435,7 +435,7 @@ function( g, d )
     # trivial or power of generator
     len := Length( GenExpList(g) );
     if len = 0 then
-        return g; 
+        return g;
     elif len = 2 then
         r := FactorOrderNT(g);
         if r = 0 then
