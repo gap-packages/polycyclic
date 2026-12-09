@@ -9,6 +9,8 @@ gap> IsMatrixRepresentation( G, [] );
 true
 gap> IsMatrixRepresentation( G, [], [] );
 true
+gap> IsMatrixRepresentation( G, [], [ IdentityMat( 1 ) ] );
+Error, the number of generators must match the number of matrices
 gap> UnitriangularMatrixRepresentation( G );
 [  ] -> <0 1x1-matrices>
 gap> H := Subgroup( G, [ One( G ) ] );;
