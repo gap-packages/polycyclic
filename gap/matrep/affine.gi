@@ -47,6 +47,9 @@ NextStepRepresentation := function( G, i, mats )
             coc := co + cc.factor.prei[j];
         fi;
         news := ExtendAffine( mats, coc );
+        if IsOne( news[i] ) then
+            news := ExtendAffine( mats, co );
+        fi;
         if not IsMatrixRepresentation( F, GeneratorsOfPcp(Pcp(F)), news ) then
             Error("no mat rep");
         fi;

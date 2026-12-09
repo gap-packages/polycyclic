@@ -5,6 +5,8 @@ gap> START_TEST( "gh-00249.tst" );
 # <https://github.com/gap-packages/polycyclic/issues/249>
 #
 gap> G := UnitriangularPcpGroup( 3, 0 );;
+gap> List( AffineRepresentation( G ), IsOne );
+[ false, false, false ]
 gap> H := Subgroup( G, [ G.1^2, G.2, G.3 ] );;
 gap> IsNilpotentGroup( H );;
 gap> phi := UnitriangularMatrixRepresentation( H );;

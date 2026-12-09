@@ -2,6 +2,9 @@ This file describes changes in the GAP package 'polycyclic'.
 
 ## Unreleased
 
+- Fix bugs, where wrong results could be returned or errors could be thrown,
+  in the following functions:
+  - `AffineRepresentation`
 - Support explicit generators in `IsMatrixRepresentation`; by default it now
   pairs the matrices with `GeneratorsOfGroup`, not the collector's generators
 
