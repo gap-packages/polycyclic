@@ -26,6 +26,7 @@ nilpotent groups.
 	homomorphism from the pcp-group <A>G</A>.
 	If omitted, <A>gens</A> defaults to <C>GeneratorsOfGroup(G)</C>. If
 	provided, it must generate <A>G</A>.
+	The lists <A>gens</A> and <A>matrices</A> must have the same length.
 </Description>
 </ManSection>
 
