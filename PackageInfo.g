@@ -9,8 +9,8 @@ SetPackageInfo( rec(
 
 PackageName := "Polycyclic",
 Subtitle    := "Computation with polycyclic groups",
-Version     := "2.19dev",
-Date        := "09/04/2026", # dd/mm/yyyy format
+Version     := "2.19",
+Date        := "09/12/2026", # dd/mm/yyyy format
 License     := "GPL-2.0-or-later",
 
 Persons          := [
