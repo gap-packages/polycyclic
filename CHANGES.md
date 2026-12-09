@@ -1,6 +1,6 @@
 This file describes changes in the GAP package 'polycyclic'.
 
-## Unreleased
+## 2.19 (2026-12-09)
 
 - Fix bugs, where wrong results could be returned or errors could be thrown,
   in the following functions:
@@ -15,15 +15,22 @@ This file describes changes in the GAP package 'polycyclic'.
   - `ConjugacyElementsBySeries`
   - `ConjugacyIntegralAction`
   - `CyclicGroup`
+  - `DirectProduct`
   - `FCCentre`
+  - `Index` and `IndexNC` for infinite groups, which also broke `Normalizer`
   - `IsElementaryAbelian`
   - `IsMatrixRepresentation`
   - `IsNilpotentGroup`
+  - `IsomorphismPcpGroupFromFpGroupWithPcPres`
+  - `IsPolynomialCollector`
   - `IsSingleValued`
   - `LowIndexNormalSubgroups`
   - `LowIndexSubgroupClasses`
+  - `MaximalSubgroupClassesByIndex`
   - `NilpotentByAbelianNormalSubgroup`
   - `NonAbelianExteriorSquarePlusEmbedding`
+  - `NonAbelianTensorSquareEpimorphism`
+  - `NonAbelianTensorSquarePlusEpimorphism`
   - `NormalIntersection`
   - `NormalizerIntegralAction`
   - `NormalizerPcpGroup`
@@ -32,6 +39,7 @@ This file describes changes in the GAP package 'polycyclic'.
   - `PcpElementByGenExpList`
   - `PcpOrbitStabilizer`
   - `SchurExtensionEpimorphism`
+  - `SemiSimpleEfaSeries`
   - `StabilizerIntegralAction`
   - `StabilizerOfCocycle`
   - `SubgroupUnitriangularPcpGroup`
@@ -40,6 +48,10 @@ This file describes changes in the GAP package 'polycyclic'.
   - `TwoCohomologyModCR`
   - `UnitriangularMatrixRepresentation`
   - `UpperCentralSeriesNilpotentPcpGroup`
+  - `UseLibraryCollector`
+- Fix Deep Thought collection, which could return words not reduced modulo
+  the power relations, and `IsWeightedCollector`, which made
+  `AddHallPolynomials` refuse to run
 - Implement `Intersection` for arbitrary subgroups of a pcp-group
 - `ConjugacyElementsBySeries` now works for elements not contained in the conjugating
   group
@@ -48,7 +60,8 @@ This file describes changes in the GAP package 'polycyclic'.
   pcp-group whose pcp corresponds to the given igs
 - Allow a finite group fallback for `RepresentativeAction` and `IsConjugate` for
   subgroups
-- Optimise `NormalIntersection` and `EfaSeries`
+- Optimise `AddToIgs` (and variants), `Intersection`, `NormalIntersection`,
+  `EfaSeries` and arithmetic with pcp-elements
 - Avoid needlessly large powers when norming and sifting elements at a depth
   of finite relative order; this also changes which power `NormedPcpElement`
   returns
@@ -56,6 +69,12 @@ This file describes changes in the GAP package 'polycyclic'.
   and `Image` dispatchers to improve speed and memory usage
 - Implement a method for sorting pcp-subgroups, which prevents hangs when creating
   sets or dictionary of pcp-subgroups
+- Rename the package's configuration variables to use a `POLYCYCLIC_` prefix,
+  e.g. `CHECK_IGS@Polycyclic` is now `POLYCYCLIC_CHECK_IGS`; setting the old
+  names has no effect
+- Remove the undocumented functions `AbelianIntersection`,
+  `AllSubgroupsAbelian` and `AllSubgroupsAbelian2`
+- Document `DirectProduct` and `SemidirectProduct`
 - Various janitorial changes
 
 ## 2.18 (2026-04-09)
