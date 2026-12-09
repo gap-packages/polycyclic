@@ -406,15 +406,15 @@ function( G, N )
     gens := Igs( N );
     elms := Union( List( gens, g -> Orbit( G, g ) ) );
     iso := NiceMonomorphismAutomGroup( G, elms, gens );
+    img := ImagesSource( iso );
+    if not IsPolycyclicGroup( img ) then
+        TryNextMethod();
+    fi;
     if not HasNiceMonomorphism( G ) then
         SetNiceMonomorphism( G, iso );
     fi;
     SetIsHandledByNiceMonomorphism( G, true );
-    img := ImagesSource( iso );
     SetSize( G, Size( img ) );
-    if not IsPolycyclicGroup( img ) then
-        TryNextMethod();
-    fi;
     inv := InverseGeneralMapping( iso );
     S := SemidirectProduct( img, inv, N );
 
