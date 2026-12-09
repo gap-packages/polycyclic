@@ -13,9 +13,9 @@ true
 gap> Comm( H.1, H.2 )^phi = Comm( H.1^phi, H.2^phi );
 true
 gap> gensimgs := MappingGeneratorsImages( phi );;
-gap> IsMatrixRepresentation( H, gensimgs[ 2 ] );
+gap> IsMatrixRepresentation( H, gensimgs[ 1 ], gensimgs[ 2 ] );
 true
-gap> IsMatrixRepresentation( H, [ G.1, G.2, G.3 ], gensimgs[ 2 ] );
+gap> IsMatrixRepresentation( H, gensimgs[ 1 ], gensimgs[ 2 ]{[ 2, 1, 3 ]} );
 false
 
 #
