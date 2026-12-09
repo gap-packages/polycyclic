@@ -1,5 +1,10 @@
 This file describes changes in the GAP package 'polycyclic'.
 
+## Unreleased
+
+- Support explicit generators in `IsMatrixRepresentation`; by default it now
+  pairs the matrices with `GeneratorsOfGroup`, not the collector's generators
+
 ## 2.19 (2026-12-09)
 
 - Fix bugs, where wrong results could be returned or errors could be thrown,
@@ -59,8 +64,6 @@ This file describes changes in the GAP package 'polycyclic'.
 - Implement a method for `RepresentativeAction`
 - Add `IsomorphismPcpGroupByIgs` and its `NC` variant to construct an isomorphic
   pcp-group whose pcp corresponds to the given igs
-- Support explicit generators in `IsMatrixRepresentation`; by default it now
-  pairs the matrices with `GeneratorsOfGroup`, not the collector's generators
 - Allow a finite group fallback for `RepresentativeAction` and `IsConjugate` for
   subgroups
 - Optimise `AddToIgs` (and variants), `Intersection`, `NormalIntersection`,
