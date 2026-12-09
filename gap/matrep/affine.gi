@@ -22,7 +22,7 @@ NextStepRepresentation := function( G, i, mats )
 
     pcp := Pcp(G);
     if i > Length(pcp) then return mats; fi;
-    Print("starting level ",i,"\n");
+    Info( InfoPcpGrp, 1, "starting level ", i );
     N := SubgroupByIgs( G, pcp{[i+1..Length(pcp)]} );
     hom := NaturalHomomorphismByNormalSubgroupNC( G, N );
     F := ImagesSource( hom );
@@ -31,7 +31,7 @@ NextStepRepresentation := function( G, i, mats )
     # determine cohomology
     C := CRRecordByMats( F, mats );
     cc := OneCohomologyCR( C );
-    Print("  got cohomology with orders ", cc.factor.rels, "\n");
+    Info( InfoPcpGrp, 2, "  got cohomology with orders ", cc.factor.rels );
 
     # choose a cocycle
     rc := List( cc.gcc, Reversed );
