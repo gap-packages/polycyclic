@@ -15,6 +15,7 @@ function( arg )
     else
         gens := arg[2];
     fi;
+    if Length(gens) <> Length(matrices) then Error("..."); fi;
     if IsEmpty(gens) then return IsTrivial(G); fi;
 
     coll := Collector( G );
