@@ -1,5 +1,10 @@
 This file describes changes in the GAP package 'polycyclic'.
 
+## Unreleased
+
+- Extend `SemidirectProduct` to mixed pcp and finite polycyclic groups (note that
+  this may now produce a PcpGroup where it previously gave a PcGroup or FpGroup)
+
 ## 2.19 (2026-12-09)
 
 - Fix bugs, where wrong results could be returned or errors could be thrown,
