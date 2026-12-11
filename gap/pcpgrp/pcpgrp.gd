@@ -8,11 +8,6 @@ DeclareAttribute( "SemiSimpleEfaSeries", IsPcpGroup );
 DeclareAttribute( "FCCentre", IsGroup );
 DeclareGlobalFunction( "NilpotentByAbelianByFiniteSeries" );
 
-DeclareProperty( "IsNilpotentByFinite", IsGroup );
-InstallTrueMethod( IsNilpotentByFinite, IsNilpotentGroup );
-InstallTrueMethod( IsNilpotentByFinite, IsGroup and IsFinite );
-
-
 # maxsub.gi
 KeyDependentOperation( "MaximalSubgroupClassesByIndex",
                        IsGroup, IsPosInt, ReturnTrue );

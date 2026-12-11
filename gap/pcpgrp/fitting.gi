@@ -82,6 +82,7 @@ function( G )
     if ind = 1 then
         SetIsNilpotentGroup( G, true );
     else
+        SetIsNilpotentGroup( G, false );
         SetIsNilpotentByFinite( G, ind <> infinity );
     fi;
     return F;

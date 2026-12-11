@@ -199,7 +199,7 @@ end );
 InstallGlobalFunction( NilpotentByAbelianNormalSubgroup, function( G )
     local sub, i, j, p, N, low, L;
 
-    if IsNilpotent( DerivedSubgroup( G ) ) then return G; fi;
+    if IsNilpotentByAbelian( G ) then return G; fi;
     sub := [[G]];
     while true do
         i := Length( sub ) + 1;

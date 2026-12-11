@@ -1,435 +1,90 @@
 gap> START_TEST( "properties.tst" );
 
+# prep
+gap> PropList := [
+>   IsTorsionFree,
+>   IsElementaryAbelian,
+>   IsFreeAbelian,
+>   IsAbelian,
+>   IsAbelianByFinite,
+>   IsCrystallographic,
+>   IsBieberbachGroup,
+>   IsNilpotentGroup,
+>   IsNilpotentByFinite,
+>   IsAlmostCrystallographic,
+>   IsAlmostBieberbachGroup,
+>   IsNilpotentByAbelian
+> ];;
+gap> CheckProps := { func, args... } ->
+> List( PropList, p -> p( CallFuncList( func, args ) ) );;
+
 # trivial group
-gap> G := TrivialGroup( IsPcpGroup );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-true
-gap> IsFreeAbelian( G );
-true
-gap> IsAbelian( G );
-true
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-true
-gap> IsBieberbachGroup( G );
-true
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( TrivialGroup, IsPcpGroup );
+[ true, true, true, true, true, true, true, true, true, true, true, true ]
+gap> CheckProps( TrivialGroup, IsPermGroup );
+[ true, true, true, true, true, true, true, true, true, true, true, true ]
 
-#
-gap> G := AbelianPcpGroup( [ 2, 2 ] );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-true
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-true
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
-
-#
-gap> G := AbelianPcpGroup( [ 4, 2 ] );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-true
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+# finite abelian groups
+gap> CheckProps( AbelianPcpGroup, [ 2, 2 ] );
+[ false, true, false, true, true, false, false, true, true, false, false, true ]
+gap> CheckProps( AbelianPcpGroup, [ 4, 2 ] );
+[ false, false, false, true, true, false, false, true, true, false, false, true ]
 
 # free abelian group
-gap> G := AbelianPcpGroup( 2 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-true
-gap> IsAbelian( G );
-true
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-true
-gap> IsBieberbachGroup( G );
-true
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( AbelianPcpGroup, 2 );
+[ true, false, true, true, true, true, true, true, true, true, true, true ]
 
 # infinite non-free abelian group
-gap> G := AbelianPcpGroup( [ 0, 2 ] );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-true
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( AbelianPcpGroup, [ 0, 2 ] );
+[ false, false, false, true, true, false, false, true, true, false, false, true ]
 
 # infinite dihedral group
-gap> G := DihedralPcpGroup( infinity );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-true
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( DihedralPcpGroup, infinity );
+[ false, false, false, false, true, true, false, false, true, true, false, true ]
 
 # Klein bottle group
-gap> G := ExamplesOfSomePcpGroups( 3 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-true
-gap> IsBieberbachGroup( G );
-true
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( ExamplesOfSomePcpGroups, 3 );
+[ true, false, false, false, true, true, true, false, true, true, true, true ]
 
 # Heisenberg group
-gap> G := HeisenbergPcpGroup( 1 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( HeisenbergPcpGroup, 1 );
+[ true, false, false, false, false, false, false, true, true, true, true, true ]
 
 #
-gap> G := ExamplesOfSomePcpGroups( 5 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( ExamplesOfSomePcpGroups, 5 );
+[ true, false, false, false, false, false, false, false, true, true, true, true ]
 
 #
-gap> G := ExamplesOfSomePcpGroups( 6 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-false
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( ExamplesOfSomePcpGroups, 6 );
+[ true, false, false, false, false, false, false, false, false, false, false, true ]
 
 #
-gap> G := ExamplesOfSomePcpGroups( 8 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( ExamplesOfSomePcpGroups, 8 );
+[ true, false, false, false, false, false, false, false, true, true, true, true ]
 
 #
-gap> G := ExamplesOfSomePcpGroups( 10 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-false
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-false
+gap> CheckProps( ExamplesOfSomePcpGroups, 10 );
+[ true, false, false, false, false, false, false, false, false, false, false, false ]
 
 # free nilpotent group
-gap> G := ExamplesOfSomePcpGroups( 11 );;
-gap> IsTorsionFree( G );
-true
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-false
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-true
-gap> IsAlmostBieberbachGroup( G );
-true
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( ExamplesOfSomePcpGroups, 11 );
+[ true, false, false, false, false, false, false, true, true, true, true, true ]
 
 # quaternion group
-gap> G := QuaternionGroup( IsPcpGroup, 8 );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-true
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+gap> CheckProps( QuaternionGroup, IsPcpGroup, 8 );
+[ false, false, false, false, true, false, false, true, true, false, false, true ]
 
 # symmetric group
-gap> G := SymmetricGroup( IsPcpGroup, 4 );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-false
+gap> CheckProps( SymmetricGroup, IsPcpGroup, 4 );
+[ false, false, false, false, true, false, false, false, true, false, false, false ]
+gap> CheckProps( SymmetricGroup, IsPermGroup, 3 );
+[ false, false, false, false, true, false, false, false, true, false, false, true ]
 
 #
-gap> G := DirectProduct( AbelianPcpGroup( [ 2 ] ), DihedralPcpGroup( infinity ) );;
-gap> IsTorsionFree( G );
-false
-gap> IsElementaryAbelian( G );
-false
-gap> IsFreeAbelian( G );
-false
-gap> IsAbelian( G );
-false
-gap> IsAbelianByFinite( G );
-true
-gap> IsCrystallographic( G );
-false
-gap> IsBieberbachGroup( G );
-false
-gap> IsNilpotentGroup( G );
-false
-gap> IsNilpotentByFinite( G );
-true
-gap> IsAlmostCrystallographic( G );
-false
-gap> IsAlmostBieberbachGroup( G );
-false
-gap> IsNilpotentByAbelian( G );
-true
+gap> A := AbelianPcpGroup( [ 2 ] );;
+gap> D := DihedralPcpGroup( infinity );;
+gap> CheckProps( DirectProduct, A, D );
+[ false, false, false, false, true, false, false, false, true, false, false, true ]
 
+#
 gap> STOP_TEST( "properties.tst" );
