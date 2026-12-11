@@ -140,7 +140,8 @@ BindGlobal( "StabilizerOfCocycle", function( CR, cc, C, elm )
     # set up action for D
     if IndexNC(C,D) > 1 then
         act := Pcp( D, CR.group );
-        # cannot use InducedByPcp here, group need not be efa
+        # avoid using InducedByPcp since rational inverses of integer matrices
+        # will give incorrect results or errors
         # recompute the action instead
         CR := ShallowCopy( CR );
         CR.super := act;
@@ -393,7 +394,7 @@ BindGlobal( "ConjugacyOfIntersections", function( C, N, I, J, contained )
         t := TransversalElement( j, stb, One( C ) );
         stb := List( stb.stab, x -> x ^ t );
         return rec(
-            stab := SubgroupByIgsAndIgs( C, stb, Igs( C_N ) ),
+            stab := SubgroupByIgs( C, Igs( C_N ), stb ),
             prei := t
         );
 
@@ -463,7 +464,8 @@ BindGlobal( "OrbitOfCocycle", function( CR, cc, C, e, f )
     # set up action for D
     if IndexNC( C, D ) > 1 then
         act := Pcp( D, SubgroupByIgs( C, DenominatorOfPcp( CR.super ) ) );
-        # cannot use InducedByPcp here, group need not be efa
+        # avoid using InducedByPcp since rational inverses of integer matrices
+        # will give incorrect results or errors
         # recompute the action instead
         CR := ShallowCopy( CR );
         CR.super := act;
@@ -510,7 +512,7 @@ BindGlobal( "OrbitOfCocycle", function( CR, cc, C, e, f )
     u := TransversalElement( j, stb, One( C ) );
     stb := List( stb.stab, x -> x ^ u );
     return rec(
-        stab := SubgroupByIgsAndIgs( C, stb, DenominatorOfPcp( CR.super ) ),
+        stab := SubgroupByIgs( C, DenominatorOfPcp( CR.super ), stb ),
         prei := t * u
     );
 end );
@@ -563,6 +565,7 @@ BindGlobal( "ConjugacyOfComplements", function( C, H, K, N, I, contained )
         cc := OneCohomologyEX( CR );
         if IsBool( cc ) then Error("no complement \n"); fi;
         if not contained then
+            # use Z^1 since complements in distinct C-orbits can represent the same class in H^1
             cc.factor := AdditiveFactorPcp( cc.gcc, [], CR.char );
         fi;
         c := VectorByComplement( CR, H );
