@@ -85,6 +85,7 @@ InstallMethod( AsList, "for pcp groups", [IsPcpGroup],
 function(G)
     local pcp, exp;
     if Size(G) = infinity then return fail; fi;
+    if IsTrivial(G) then return [ One(G) ]; fi;
     pcp := Pcp(G);
     exp := ExponentsByRels( RelativeOrdersOfPcp(pcp));
     return List(exp, x -> MappedVector(x, pcp));
