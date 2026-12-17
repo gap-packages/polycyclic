@@ -196,7 +196,7 @@ end );
 #F AffineActionAsTensor( linG, nath )
 ##
 BindGlobal( "AffineActionAsTensor", function( linG, nath )
-    local actsF, actsS, affG, i, t, j, d, b;
+    local actsF, actsS, affG, i, invF, t, j, d, b;
 
     # action on T / S for T = U + S and action on S
     actsF := List(linG, x -> InducedActionFactorByNHLB(x, nath ));
@@ -207,12 +207,13 @@ BindGlobal( "AffineActionAsTensor", function( linG, nath )
     for i in [1..Length(linG)] do
 
         # the linear part is the diagonal action on the tensor
-        t := KroneckerProduct( actsF[i], actsS[i] );
+        invF := actsF[i]^-1;
+        t := KroneckerProduct( TransposedMat( invF ), actsS[i] );
         for j in [1..Length(t)] do Add( t[j], 0 ); od;
 
         # the affine part is determined by the derivation wrt nath.factor
         b := PreimagesBasisOfNHLB( nath );
-        d := (actsF[i]^-1 * b) * linG[i] - b;
+        d := (invF * b) * linG[i] - b;
         d := Flat( List( d, x -> ProjectionByNHLB( x, nath ) ) );
         Add( d, 1 );
         Add( t, d );

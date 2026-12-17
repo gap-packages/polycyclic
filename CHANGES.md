@@ -1,5 +1,9 @@
 This file describes changes in the GAP package 'polycyclic'.
 
+## Unreleased
+
+- Fix a bug in `AffineActionAsTensor`
+
 ## 2.19 (2026-12-09)
 
 - Fix bugs, where wrong results could be returned or errors could be thrown,
