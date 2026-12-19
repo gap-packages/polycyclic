@@ -347,7 +347,7 @@ BindGlobal( "CombinatorialCollectPolycyclicGap", function( coc, ev, w )
                             fi;
                         od;
                         ##  m must be 1, otherwise we cannot add the power
-                        ##  relation into the exponent vector.  Let´s check.
+                        ##  relation into the exponent vector.  Let's check.
                         if m <> 1 then
                             Error( "illegal add operation in collection" );
                         fi;
