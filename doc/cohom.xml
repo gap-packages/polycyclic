@@ -34,8 +34,8 @@ group of the module must be non-trivial.
 <Func Name="CRRecordByPcp" Arg="U, pcp"/>
 <Description>
 	creates an internal module. Let <A>U</A> be a pcp group and let <A>A</A> be a
-	normal elementary or free abelian normal subgroup of <A>U</A> or let <A>pcp</A>
-	be a pcp of a normal elementary of free abelian subfactor of <A>U</A>. Then
+	normal elementary or free abelian subgroup of <A>U</A> or let <A>pcp</A>
+	be a pcp of a normal elementary or free abelian subfactor of <A>U</A>. Then
 	this function creates a record which can be used as input for the
 	cohomology computations.
 	<P/>
@@ -97,7 +97,7 @@ group of the module must be non-trivial.
 <Heading>Cohomology groups</Heading>
 
 Let <M>U</M> be a pcp-group and <M>A</M> a free or elementary abelian pcp-group
-and a <M>U</M>-module. By <M>Z^i(U, A)</M> be denote the group of <M>i</M>-th cocycles
+and a <M>U</M>-module. By <M>Z^i(U, A)</M> we denote the group of <M>i</M>-th cocycles
 and by <M>B^i(U, A)</M> the <M>i</M>-th coboundaries. The factor <M>Z^i(U,A) / B^i(U,A)</M>
 is the <M>i</M>-th cohomology group. Since <M>A</M> is elementary or free abelian,
 the groups <M>Z^i(U, A)</M> and <M>B^i(U, A)</M> are elementary or free abelian
@@ -105,7 +105,7 @@ groups as well.
 <P/>
 
 The &Polycyclic; package provides methods to compute first and
-second cohomology group for a polycyclic group <A>U</A>.  We write all
+second cohomology groups for a polycyclic group <A>U</A>.  We write all
 involved groups additively and we use an explicit description by bases
 for them.  Let <M>C</M> be the cohomology record corresponding to <M>U</M> and
 <M>A</M>.
@@ -157,7 +157,7 @@ and second cohomology group as described above.
 			a description of the factor of cocycles by coboundaries.
 			Usually, it would be most convenient to use additive mappings here.
 			However, these are not available in case that <A>A</A> is free abelian
-			and thus we use a description of this additive map as record. This
+			and thus we use a description of this additive map as a record. This
 			record contains
 			<List>
 			<Mark><A>gens</A></Mark>
@@ -226,7 +226,7 @@ cohomology is obtained by the following functions.
 	<Mark><A>transf</A></Mark>
 		<Item>
 		There is a derivation mapping from <M>A</M> to <M>B^1(U,A)</M>. This mapping
-		is described here as transformation from <M>A</M> to <A>basis</A>.
+		is described here as a transformation from <M>A</M> to <A>basis</A>.
 		</Item>
 	<Mark><A>fixpts</A></Mark>
 		<Item>
@@ -271,7 +271,7 @@ cohomology is obtained by the following functions.
 <Section Label="Extensions and Complements">
 <Heading>Extensions and Complements</Heading>
 
-The natural applications of first and second cohomology group is
+The natural application of first and second cohomology group is
 the determination of extensions and complements. Let <M>C</M> be a
 cohomology record.
 <ManSection>

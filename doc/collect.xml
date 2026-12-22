@@ -70,7 +70,7 @@ gap> IsAbelian(last);
 true
 ]]></Example>
 
-	If the relative order of a generators has been defined (see
+	If the relative order of a generator has been defined (see
 	<Ref Func="SetRelativeOrder"/>), but the right hand side of the corresponding
 	power relation has not, then the order and the relative order of the
 	generator are the same.
@@ -128,7 +128,7 @@ true
 	<P/>
 
 	The parameter <A>coll</A> is a collector, <A>i</A> is a generator number and
-	<A>rhs</A> is a generators exponent list or an element from a free group.
+	<A>rhs</A> is a generator exponent list or an element from a free group.
 	<P/>
 
 	The no-check (NC) version of the function bypasses checks on the range
@@ -256,7 +256,7 @@ true
 <ManSection>
 <Attr Name="RelativeOrders" Arg="coll"/>
 <Description>
-	returns (a copy of) the list of relative order stored in the collector
+	returns (a copy of) the list of relative orders stored in the collector
 	<A>coll</A>.
 </Description>
 </ManSection>
@@ -336,7 +336,7 @@ gap> ExponentsByObj( coll, last );
 <Section Label="Special Features">
 <Heading>Special Features</Heading>
 
-In this section we descibe collectors for nilpotent groups which make
+In this section we describe collectors for nilpotent groups which make
 use of the special structure of the given pc-presentation.
 
 <ManSection>
@@ -356,7 +356,7 @@ use of the special structure of the given pc-presentation.
 	is applicable  to a  collector which passes  <C>IsWeightedCollector</C> and
 	computes  the  Hall multiplication  polynomials  for the  presentation
 	stored in <A>coll</A>.   The default strategy for this  collector is set to
-	evaluating those polynomial when multiplying two elements.
+	evaluating those polynomials when multiplying two elements.
 </Description>
 </ManSection>
 

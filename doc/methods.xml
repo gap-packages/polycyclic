@@ -10,7 +10,7 @@ and a description of the underlying algorithms we refer to <Cite Key="Eic01b"/>.
 <Section Label="Subgroup series in pcp-groups">
 <Heading>Subgroup series in pcp-groups</Heading>
 
-Many  algorithm for  pcp-groups work  by induction  using  some series
+Many  algorithms for  pcp-groups work  by induction  using  some series
 through  the group.  In this  section we  provide a  number  of useful
 series  for pcp-groups.   An  <E>efa  series</E> is  a  normal series  with
 elementary or free abelian  factors.  See <Cite Key="Eic00"/> for outlines on
@@ -322,7 +322,7 @@ applied to compute the considered orbits and their corresponding stabilizers.
 	<A>oper</A> on the given points; that is, <A>oper( point, acts[i] )</A> applies the
 	<M>i</M>th generator to a given point. Thus the group defined by <A>acts</A> must be
 	a homomorphic image of the group defined by <A>gens</A>. The first function
-	returns a record containing the orbit as component 'orbit' and and igs for
+	returns a record containing the orbit as component 'orbit' and an igs for
 	the stabilizer as component 'stab'. The second function returns a list of
 	records, each record contains 'repr' and 'stab'. Both of these functions
 	run forever on infinite orbits.
@@ -365,7 +365,7 @@ rec( orbit := [ [ 0, 1 ] ], stab := [ g1, g2 ], trans := [  ],
 <Description>
 	The first function computes the normalizer in <A>U</A> of the lattice with the
 	basis <A>B</A>, where the pcp group <A>U</A> acts via <A>mats</A> on an integral space and
-	<A>B</A> is a subspace of this integral space. The second functions checks whether
+	<A>B</A> is a subspace of this integral space. The second function checks whether
 	the two lattices with the bases <A>B</A> and <A>C</A> are contained in the same orbit
 	under <A>U</A>. The function returns either <A>false</A> or a record with an element
 	in <A>U</A> mapping <A>B</A> to <A>C</A> and the stabilizer of <A>B</A>.
@@ -497,7 +497,7 @@ in this section.
 <ManSection>
 <Attr Name="NormalTorsionSubgroup" Arg="U"/>
 <Description>
-	Each polycyclic groups has a unique largest finite normal subgroup.
+	Each polycyclic group has a unique largest finite normal subgroup.
 	This function computes it for <A>U</A>.
 </Description>
 </ManSection>
@@ -630,7 +630,7 @@ gap> List( low, x -> Index( G, x ) );
 <Heading>Further attributes for pcp-groups based on the Fitting subgroup</Heading>
 
 In this section we provide a variety of other attributes for pcp-groups. Most
-of the methods below are based or related to the Fitting subgroup of the given
+of the methods below are based on or related to the Fitting subgroup of the given
 group. We refer to <Cite Key="Eic01"/> for a description of the underlying methods.
 <ManSection>
 <Attr Name="FittingSubgroup" Arg="U"/>
@@ -913,7 +913,7 @@ gap> AbelianInvariantsMultiplier( last );
 	exterior  square can be  defined as  the derived  subgroup of  a Schur
 	cover of <A>G</A>.  The isomorphism type of the non-abelian exterior square
 	is unique despite the fact that  the isomorphism type of a Schur cover
-	of a  polycyclic groups need  not be unique.   The derived group  of a
+	of a  polycyclic group need  not be unique.   The derived group  of a
 	Schur cover  has a  natural projection onto  the derived group  of <A>G</A>
 	which is what the function returns.
 	<P/>
@@ -979,7 +979,7 @@ g2^2*g4^-1
 	With the  result of this  function one can  compute the groups  in the
 	commutative diagram at the beginning of the paper <Cite Key="EickNickel07"/>.
 	The kernel of  the returned epimorphism is the  group <M>\nabla(G)</M>. The
-	kernel of  the composition of  this epimorphism and the  above mention
+	kernel of  the composition of  this epimorphism and the  above mentioned
 	projection onto <M>G'</M> is the group <M>J(G)</M>.
 
 <Example><![CDATA[
@@ -1038,7 +1038,7 @@ true
 <Func Name="NonAbelianExteriorSquarePlusEmbedding" Arg="G"/>
 <Description>
 	returns an embedding from  the non-abelian exterior square <M>G\wedge G</M>
-	into  an  extensions   of  <M>G\wedge  G</M>  by  <M>G\times   G</M>.   For  the
+	into  an  extension   of  <M>G\wedge  G</M>  by  <M>G\times   G</M>.   For  the
 	significance  of the  group  see the  paper <Cite Key="EickNickel07"/>.   The
 	range of the epimorphism is the group <M>\tau(G)</M> in that paper.
 </Description>
@@ -1047,7 +1047,7 @@ true
 <ManSection>
 <Func Name="NonAbelianTensorSquarePlusEpimorphism" Arg="G"/>
 <Description>
-	returns  an  epimorphisms  of  <M>\nu(G)</M>  onto  <M>\tau(G)</M>.   The  group
+	returns  an  epimorphism  of  <M>\nu(G)</M>  onto  <M>\tau(G)</M>.   The  group
 	<M>\nu(G)</M> is an extension of the non-abelian tensor square <M>G\otimes G</M>
 	of <M>G</M>  by <M>G\times G</M>.   The group <M>\tau(G)</M>  is an extension  of the
 	non-abelian exterior  square <M>G\wedge G</M> by <M>G\times  G</M>.  For details

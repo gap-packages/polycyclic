@@ -63,7 +63,7 @@ term of the lower central series modulo the <M>(k+1)</M>-th term is <M>n-k</M>.
 	using <A>L</A> one can decide if a given upper unitriangular matrix is
 	contained in <A>G</A>, a given element of <A>G</A> can be written as a word in
 	the polycyclic generating sequence.  <A>L</A> is a representation of a
-	chain of subgroups of <A>G</A> refining the lower centrals series of <A>G</A>..
+	chain of subgroups of <A>G</A> refining the lower central series of <A>G</A>..
 	It contains for each subgroup in the chain a minimal generating set.
 </Description>
 </ManSection>
@@ -90,7 +90,7 @@ term of the lower central series modulo the <M>(k+1)</M>-th term is <M>n-k</M>.
 <Description>
 	takes the generators <A>gens</A> of an upper  unitriangular group, the data
 	structure <A>level</A> returned by <C>SiftUpperUnitriMatGroup</C> and another upper
-	unitriangular matrix <A>M</A>.  It sift <A>M</A> through <A>level</A> and adds <A>M</A> at
+	unitriangular matrix <A>M</A>.  It sifts <A>M</A> through <A>level</A> and adds <A>M</A> at
 	the appropriate place if <A>M</A> is not contained in the subgroup
 	represented by <A>level</A>.
 	<P/>
@@ -114,7 +114,7 @@ end );
 <Func Name="DecomposeUpperUnitriMat" Arg="level, M"/>
 <Description>
 	takes the data structure <A>level</A> returned by <C>SiftUpperUnitriMatGroup</C>
-	and a upper unitriangular matrix <A>M</A> and decomposes <A>M</A> into a word in
+	and an upper unitriangular matrix <A>M</A> and decomposes <A>M</A> into a word in
 	the polycyclic generating sequence of <A>level</A>.
 </Description>
 </ManSection>

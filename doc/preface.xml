@@ -9,7 +9,7 @@ extensions. Polycyclic groups can also be characterised as those
 soluble groups in which each subgroup is finitely generated.
 <P/>
 
-K. A. Hirsch  has initiated the investigation of  polycyclic groups in
+K. A. Hirsch  initiated the investigation of  polycyclic groups in
 1938,  see <Cite Key="Hir38a"/>,  <Cite Key="Hir38b"/>,  <Cite Key="Hir46"/>, <Cite Key="Hir52"/>,
 <Cite Key="Hir54"/>, and their central  position in infinite group theory has
 been recognised since.
@@ -35,7 +35,7 @@ polycyclic groups and to investigate their structure.
 
 In <Cite Key="BCRS91"/> and <Cite Key="Seg90"/> the theory of problems which are
 decidable in polycyclic-by-finite groups has been started. As a result
-of these investigation we know that a large number of group theoretic
+of these investigations we know that a large number of group theoretic
 problems are decidable by algorithms in polycyclic groups. However,
 practical algorithms which are suitable for computer implementations
 have not been obtained by this study. We have developed a new set of
