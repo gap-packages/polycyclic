@@ -95,7 +95,7 @@ There are the following generic pcp-groups available.
 <Func Name="BurdeGrunewaldPcpGroup" Arg="s, t"/>
 <Description>
       returns a nilpotent group of Hirsch length 11 which has been
-      constructed by Burde und Grunewald. If <A>s</A> is not 0, then this
+      constructed by Burde and Grunewald. If <A>s</A> is not 0, then this
       group has no faithful 12-dimensional linear representation.
 </Description>
 </ManSection>

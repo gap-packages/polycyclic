@@ -68,7 +68,7 @@ This file describes changes in the GAP package 'polycyclic'.
 - Make more use of `NC` versions of functions, and avoid the use of generic `PreImage`
   and `Image` dispatchers to improve speed and memory usage
 - Implement a method for sorting pcp-subgroups, which prevents hangs when creating
-  sets or dictionary of pcp-subgroups
+  sets or dictionaries of pcp-subgroups
 - Rename the package's configuration variables to use a `POLYCYCLIC_` prefix,
   e.g. `CHECK_IGS@Polycyclic` is now `POLYCYCLIC_CHECK_IGS`; setting the old
   names has no effect
@@ -106,7 +106,7 @@ This file describes changes in the GAP package 'polycyclic'.
   an unexpected break loop or in a corrupted group when used to create a group
   with some but not all generators of order 1
 - Fix further bugs where an error was raised unexpectedly:
-  - `ConjugacyClasses` sand `ConjugacyClassesSubgroups` sometimes did run
+  - `ConjugacyClasses` and `ConjugacyClassesSubgroups` sometimes did run
     into errors or took far too long
   - `IsSingleValued` (and possibly `CoKernelOfMultiplicativeGeneralMapping`)
     for certain trivial maps
@@ -124,9 +124,9 @@ This file describes changes in the GAP package 'polycyclic'.
 ## 2.16 (2020-07-25)
 
 - Fixed a bug in `NormalIntersection` which could lead to wrong results;
-  this also affected other operations, such `Core`, `Intersection`
+  this also affected other operations, such as `Core`, `Intersection`
 - Fixed `PreImagesRepresentative` for trivial homomorphisms (it used to return
-  the identity fo the source as preimage for all elements in the range,
+  the identity of the source as preimage for all elements in the range,
   instead of returning fail for all but the identity of the range)
 - Fixed some bugs in `AddToIgs` and `AddTailInfo`
 - Some janitorial changes
@@ -146,7 +146,7 @@ This file describes changes in the GAP package 'polycyclic'.
 
 ## 2.14 (2018-05-12)
 
-* Fixed a bug in OneCoboundariesCR which lead to an error in OneCohomologyCR
+* Fixed a bug in OneCoboundariesCR which led to an error in OneCohomologyCR
 * Fixed a bug where the normal closure of an abelian subgroup could end up
   being flagged as abelian, even though it was not
 * Restored compatibility with GAP versions before 4.9
@@ -170,7 +170,7 @@ This file describes changes in the GAP package 'polycyclic'.
 * Improved performance of AddToIgs for some examples where it previously
   performed very badly
 * Added custom IsSingleValued method for group homomorphisms whose Source is
-  an polycyclic groups, which can avoid an endless loop when the range is an
+  a polycyclic group, which can avoid an endless loop when the range is an
   infinite group
 * Fixed bug in NormalizerPcpGroup which could result in a break loop
 * Fixed bug in ComplementClassesCR which could result in a break loop
@@ -181,7 +181,7 @@ This file describes changes in the GAP package 'polycyclic'.
 * Fixed IsConjugate for pcp group elements to always return true and false
   (instead of an element which conjugates the inputs to each other)
 * Corrected documentation for HeisenbergPcpGroup to give correct number
-  of generators, an correct Hirsch length
+  of generators, and correct Hirsch length
 * Corrected and clarified InfiniteMetacyclicPcpGroup documentation
 * Deprecated NaturalHomomorphism, use NaturalHomomorphismByNormalSubgroup
   instead (which is a standard GAP operation)
@@ -220,14 +220,14 @@ This file describes changes in the GAP package 'polycyclic'.
 ## 2.10 (2012-05-31)
 
 * Added methods for GAP's Epicentre and EpimorphismSchurCover attribute
-* Added group constructors that allow construction extraspecial groups
+* Added group constructors that allow construction of extraspecial groups
   as well as alternating and symmetric groups of degree <= 4 as pcp groups
 * Changed SchurExtension and SchurExtensionEpimorphism into attributes
 * Changed IsomorphismPcpGroup for pcp groups, now returns identity map
 * Changed SchurCovering to be a synonym for GAP's SchurCover attribute
 * Fixed regression in AddFieldCR which caused incorrect errors
   (e.g. when testing whether a pcp group is torsion free)
-* Fixed some warnings by adding a IsGeneratorsOfMagmaWithInverses
+* Fixed some warnings by adding an IsGeneratorsOfMagmaWithInverses
   method for pcp element collections
 * Fixed several bugs resulting in errors when computing Schur extensions,
   nonabelian exterior and tensor squares, and so on, but only if the

@@ -2,7 +2,7 @@
 gap:
 
 This directory contains the gap code to compute with infinite
-polycyclic groups. It is splitted in various subdirectories:
+polycyclic groups. It is split into various subdirectories:
 
 matrix     --  basic stuff for rational modules and related
 basic      --  basic stuff for pcp groups, collector etc.

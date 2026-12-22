@@ -100,7 +100,7 @@ g1*g2
 	is <C>IsPcpElementRep</C>.
 	(This allows us  to be a  little sloppy right now.  The basic  set of
 	operations for  <C>IsPcpElement</C> has  not been defined yet.  This is
-	going to happen in one of the next version, certainly as soon as the
+	going to happen in one of the next versions, certainly as soon as the
 	need for different representations arises.)
 </Description>
 </ManSection>
@@ -162,9 +162,9 @@ is the collected word for <M>g</M>, then <M>e_i</M> is the <E>leading exponent</
 
 If  <M>g</M> has  depth <M>i</M>, then we call <M>r_i = [C_i:C_{i+1}]</M> the <E>factor
 order</E> of <M>g</M>. If <M>r &lt; \infty</M>, then the  smallest positive integer <M>l</M>
-with <M>g^l  \in C_{i+1}</M>  is the called  <E>relative  order</E> of  <M>g</M>.  If
+with <M>g^l  \in C_{i+1}</M>  is called the  <E>relative  order</E> of  <M>g</M>.  If
 <M>r=\infty</M>, then the relative order  of <M>g</M> is defined  to be <M>0</M>. The
-index <M>e</M>   of <M>\langle g,C_{i+1}\rangle</M>  in  <M>C_i</M> is called <E>relative
+index <M>e</M>   of <M>\langle g,C_{i+1}\rangle</M>  in  <M>C_i</M> is called the <E>relative
 index</E>   of  <M>g</M>.   We   have that   <M>r  =  el</M>.
 <P/>
 
@@ -190,7 +190,7 @@ its relative index. For  each pcp-element <M>g</M>  there exists an integer
 <ManSection>
 <Oper Name="GenExpList" Arg="g"/>
 <Description>
-	returns the generators  exponent  list  of the  pcp-element  <A>g</A> with respect to
+	returns the generator  exponent  list  of the  pcp-element  <A>g</A> with respect to
 	the defining generating set of the underlying collector.
 </Description>
 </ManSection>
@@ -215,7 +215,7 @@ its relative index. For  each pcp-element <M>g</M>  there exists an integer
 <Oper Name="LeadingExponent" Arg="g"/>
 <Description>
 	returns  the  leading exponent  of  pcp-element  <A>g</A>  relative to  the
-	defining generators.  If  <A>g</A> is the  identity element, the  functions
+	defining generators.  If  <A>g</A> is the  identity element, the  function
 	returns 'fail'
 </Description>
 </ManSection>
@@ -278,7 +278,7 @@ pcp-groups.
 <Func Name="PcpGroupByCollector" Arg="coll"/>
 <Func Name="PcpGroupByCollectorNC" Arg="coll"/>
 <Description>
-	returns a pcp-group build from the collector <A>coll</A>.
+	returns a pcp-group built from the collector <A>coll</A>.
 	<P/>
 
 	The function calls <Ref Func="UpdatePolycyclicCollector"/>
